@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lily 工作台 - 智享工坊</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部工具栏 -->
+    <header class="top-toolbar">
+        <div class="toolbar-left">
+            <div class="logo">智享工坊 · Lily工作台</div>
+        </div>
+        <div class="toolbar-center">
+            <div class="tool-row">
+                <a href="wxwork://" class="tool-item" title="企业微信">
+                    <span class="tool-emoji">⚡</span>
+                    <span>企微</span>
+                </a>
+                <a href="weixin://" class="tool-item" title="微信">
+                    <span class="tool-emoji">📱</span>
+                    <span>微信</span>
+                </a>
+                <a href="wemeet://" class="tool-item" title="腾讯会议">
+                    <span class="tool-emoji">💻</span>
+                    <span>会议</span>
+                </a>
+                <a href="http://www.ukeac.com" class="tool-item" title="UKEAC系统" target="_blank">
+                    <span class="tool-emoji">🎓</span>
+                    <span>UKEAC</span>
+                </a>
+                <a href="https://oa.ukec.net.cn/" class="tool-item" title="OA系统" target="_blank">
+                    <span class="tool-emoji">🏢</span>
+                    <span>OA</span>
+                </a>
+                <a href="https://mubu.com" class="tool-item" title="幕布" target="_blank">
+                    <span class="tool-emoji">📝</span>
+                    <span>幕布</span>
+                </a>
+                <a href="https://www.yinxiang.com" class="tool-item" title="印象笔记" target="_blank">
+                    <span class="tool-emoji">📒</span>
+                    <span>印象笔记</span>
+                </a>
+            </div>
+        </div>
+        <div class="toolbar-right"></div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item active" data-tab="todo">
+                    <i class="fas fa-check-circle"></i>
+                    <span>今日待办</span>
+                </li>
+                <li class="nav-item" data-tab="email">
+                    <i class="fas fa-envelope"></i>
+                    <span>邮箱管理</span>
+                </li>
+                <li class="nav-item" data-tab="consult">
+                    <i class="fas fa-comments"></i>
+                    <span>方案咨询</span>
+                </li>
+                <li class="nav-item" data-tab="student">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>学生跟进</span>
+                </li>
+                <li class="nav-item" data-tab="institution">
+                    <i class="fas fa-handshake"></i>
+                    <span>机构合作</span>
+                </li>
+                <li class="nav-item" data-tab="commission">
+                    <i class="fas fa-coins"></i>
+                    <span>佣金结算</span>
+                </li>
+                <li class="nav-item" data-tab="tools">
+                    <i class="fas fa-tools"></i>
+                    <span>工具表单</span>
+                </li>
+                <li class="nav-item" data-tab="analysis">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>数据分析</span>
+                </li>
+                <li class="nav-item" data-tab="digital">
+                    <i class="fas fa-desktop"></i>
+                    <span>数字化</span>
+                </li>
+            </ul>
+        </nav>
+
+        <main class="content-area">
+            <!-- 今日待办 -->
+            <section id="todo" class="tab-content active">
+                <div class="section-header">
+                    <h2>待办日历</h2>
+                </div>
+                <div class="todo-calendar-layout">
+                    <div class="calendar-wrapper">
+                        <div class="calendar-header">
+                            <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <h3 id="currentMonth">2026年5月</h3>
+                            <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <table class="calendar">
+                            <thead>
+                                <tr>
+                                    <th>日</th>
+                                    <th>一</th>
+                                    <th>二</th>
+                                    <th>三</th>
+                                    <th>四</th>
+                                    <th>五</th>
+                                    <th>六</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calendarBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="todo-detail">
+                        <div class="todo-detail-header">
+                            <h3 id="selectedDate">2026年5月15日 星期五</h3>
+                            <button class="btn-add" id="addTodoBtn"><i class="fas fa-plus"></i> 添加待办</button>
+                        </div>
+                        <div class="todo-list" id="todoList">
+                            <p class="empty-todo">点击日历日期查看或添加待办事项</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 邮箱管理 -->
+            <section id="email" class="tab-content">
+                <div class="section-header">
+                    <h2>邮箱管理</h2>
+                    <button class="btn-refresh"><i class="fas fa-sync-alt"></i> 刷新</button>
+                </div>
+                <div class="email-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-inbox"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">未读邮件</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-paper-plane"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">5</span>
+                            <span class="stat-label">待发送</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">紧急邮件</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="email-list">
+                    <div class="email-item unread">
+                        <div class="email-sender">机构C</div>
+                        <div class="email-subject">关于2026年合作协议的修订建议</div>
+                        <div class="email-time">10:30</div>
+                    </div>
+                    <div class="email-item unread">
+                        <div class="email-sender">UKEAC系统</div>
+                        <div class="email-subject">系统维护通知 - 5月16日凌晨2点</div>
+                        <div class="email-time">09:15</div>
+                    </div>
+                    <div class="email-item">
+                        <div class="email-sender">学生家长D</div>
+                        <div class="email-subject">询问录取结果发布时间</div>
+                        <div class="email-time">昨天</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 方案咨询 -->
+            <section id="consult" class="tab-content">
+                <div class="section-header">
+                    <h2>方案咨询</h2>
+                    <button class="btn-add"><i class="fas fa-plus"></i> 新建方案</button>
+                </div>
+                <div class="consult-grid">
+                    <div class="consult-card">
+                        <div class="consult-header">
+                            <span class="student-name">学生E</span>
+                            <span class="status pending">方案制定中</span>
+                        </div>
+                        <div class="consult-info">
+                            <p><i class="fas fa-graduation-cap"></i> 目标：曼彻斯特大学 - 金融硕士</p>
+                            <p><i class="fas fa-calendar"></i> 申请季：2026 Fall</p>
+                            <p><i class="fas fa-clock"></i> 截止日期：2026-01-15</p>
+                        </div>
+                        <button class="btn-view">查看详情</button>
+                    </div>
+                    <div class="consult-card">
+                        <div class="consult-header">
+                            <span class="student-name">学生F</span>
+                            <span class="status reviewing">方案审核中</span>
+                        </div>
+                        <div class="consult-info">
+                            <p><i class="fas fa-graduation-cap"></i> 目标：爱丁堡大学 - 数据科学</p>
+                            <p><i class="fas fa-calendar"></i> 申请季：2026 Fall</p>
+                            <p><i class="fas fa-clock"></i> 截止日期：2026-02-01</p>
+                        </div>
+                        <button class="btn-view">查看详情</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 学生跟进 -->
+            <section id="student" class="tab-content">
+                <div class="section-header">
+                    <h2>学生跟进</h2>
+                    <div class="filter-group">
+                        <button class="filter-btn active">全部</button>
+                        <button class="filter-btn">申请中</button>
+                        <button class="filter-btn">已录取</button>
+                        <button class="filter-btn">签证中</button>
+                    </div>
+                </div>
+                <div class="student-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>学生姓名</th>
+                                <th>申请学校</th>
+                                <th>专业</th>
+                                <th>当前状态</th>
+                                <th>跟进人</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>学生G</td>
+                                <td>伦敦政经学院</td>
+                                <td>会计金融</td>
+                                <td><span class="status-badge applied">已递交</span></td>
+                                <td>顾问H</td>
+                                <td><button class="btn-small">跟进</button></td>
+                            </tr>
+                            <tr>
+                                <td>学生I</td>
+                                <td>帝国理工</td>
+                                <td>计算机科学</td>
+                                <td><span class="status-badge offer">已录取</span></td>
+                                <td>顾问J</td>
+                                <td><button class="btn-small">跟进</button></td>
+                            </tr>
+                            <tr>
+                                <td>学生K</td>
+                                <td>华威大学</td>
+                                <td>市场营销</td>
+                                <td><span class="status-badge visa">签证中</span></td>
+                                <td>顾问L</td>
+                                <td><button class="btn-small">跟进</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 机构合作 -->
+            <section id="institution" class="tab-content">
+                <div class="section-header">
+                    <h2>机构合作</h2>
+                    <button class="btn-add"><i class="fas fa-plus"></i> 新增机构</button>
+                </div>
+                <div class="institution-grid">
+                    <div class="inst-card">
+                        <div class="inst-header">
+                            <h3>机构A</h3>
+                            <span class="status active">合作中</span>
+                        </div>
+                        <div class="inst-info">
+                            <p><i class="fas fa-users"></i> 对接顾问：3人</p>
+                            <p><i class="fas fa-user-graduate"></i> 在读学生：45人</p>
+                            <p><i class="fas fa-calendar-check"></i> 本年度业绩：¥280万</p>
+                        </div>
+                        <div class="inst-actions">
+                            <button class="btn-small">沟通记录</button>
+                            <button class="btn-small">业绩详情</button>
+                        </div>
+                    </div>
+                    <div class="inst-card">
+                        <div class="inst-header">
+                            <h3>机构B</h3>
+                            <span class="status active">合作中</span>
+                        </div>
+                        <div class="inst-info">
+                            <p><i class="fas fa-users"></i> 对接顾问：2人</p>
+                            <p><i class="fas fa-user-graduate"></i> 在读学生：32人</p>
+                            <p><i class="fas fa-calendar-check"></i> 本年度业绩：¥195万</p>
+                        </div>
+                        <div class="inst-actions">
+                            <button class="btn-small">沟通记录</button>
+                            <button class="btn-small">业绩详情</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 佣金结算 -->
+            <section id="commission" class="tab-content">
+                <div class="section-header">
+                    <h2>佣金结算</h2>
+                    <button class="btn-add"><i class="fas fa-file-export"></i> 导出报表</button>
+                </div>
+                <div class="commission-summary">
+                    <div class="summary-card">
+                        <i class="fas fa-yen-sign"></i>
+                        <div class="summary-info">
+                            <span class="summary-number">¥156.8万</span>
+                            <span class="summary-label">本月待结算</span>
+                        </div>
+                    </div>
+                    <div class="summary-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="summary-info">
+                            <span class="summary-number">¥423.5万</span>
+                            <span class="summary-label">已结算完成</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="commission-list">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>机构名称</th>
+                                <th>结算周期</th>
+                                <th>佣金金额</th>
+                                <th>状态</th>
+                                <th>操作</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>机构A</td>
+                                <td>2026-Q1</td>
+                                <td>¥68.5万</td>
+                                <td><span class="status-badge pending">待确认</span></td>
+                                <td><button class="btn-small">查看明细</button></td>
+                            </tr>
+                            <tr>
+                                <td>机构B</td>
+                                <td>2026-Q1</td>
+                                <td>¥45.2万</td>
+                                <td><span class="status-badge completed">已完成</span></td>
+                                <td><button class="btn-small">查看明细</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 工具表单 -->
+            <section id="tools" class="tab-content">
+                <div class="section-header">
+                    <h2>工具表单</h2>
+                </div>
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <i class="fas fa-file-word"></i>
+                        <h3>Offer模板</h3>
+                        <p>快速生成录取通知书</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-file-excel"></i>
+                        <h3>佣金计算表</h3>
+                        <p>自动计算机构佣金</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <h3>协议生成器</h3>
+                        <p>一键生成合作协议</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-tasks"></i>
+                        <h3>进度追踪表</h3>
+                        <p>学生申请进度管理</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <h3>邮件模板库</h3>
+                        <p>常用邮件快速调用</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>质检清单</h3>
+                        <p>申请材料质检核对</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数据分析 -->
+            <section id="analysis" class="tab-content">
+                <div class="section-header">
+                    <h2>数据分析</h2>
+                    <div class="date-range">
+                        <button class="btn-small active">本月</button>
+                        <button class="btn-small">本季度</button>
+                        <button class="btn-small">本年度</button>
+                    </div>
+                </div>
+                <div class="analysis-grid">
+                    <div class="chart-card">
+                        <h3>申请量趋势</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>图表加载中...</p>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>录取率分析</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>图表加载中...</p>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>机构业绩排行</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-bar"></i>
+                            <p>图表加载中...</p>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>顾问工作量</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-area"></i>
+                            <p>图表加载中...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 数字化 -->
+            <section id="digital" class="tab-content">
+                <div class="section-header">
+                    <h2>数字化建设</h2>
+                    <button class="btn-add"><i class="fas fa-plus"></i> 新建项目</button>
+                </div>
+                <div class="digital-projects">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>工作台优化</h3>
+                            <span class="status-badge in-progress">进行中</span>
+                        </div>
+                        <div class="project-info">
+                            <p><i class="fas fa-tasks"></i> 进度：60%</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 60%"></div>
+                            </div>
+                        </div>
+                        <p class="project-desc">搭建个人工作台，优化日常工作效率</p>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>UKEAC自动化录入</h3>
+                            <span class="status-badge planning">规划中</span>
+                        </div>
+                        <div class="project-info">
+                            <p><i class="fas fa-tasks"></i> 进度：20%</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <p class="project-desc">减少手动录入，提升数据准确性</p>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <h3>机构数据看板</h3>
+                            <span class="status-badge planning">规划中</span>
+                        </div>
+                        <div class="project-info">
+                            <p><i class="fas fa-tasks"></i> 进度：10%</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 10%"></div>
+                            </div>
+                        </div>
+                        <p class="project-desc">实时监控机构业绩与合作状态</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
